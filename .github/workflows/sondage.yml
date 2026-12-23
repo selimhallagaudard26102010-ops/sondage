@@ -1,0 +1,13 @@
+name: Sondages
+on:
+  schedule:
+    - cron: "0 8,11,14,17,20 * * *"
+  workflow_dispatch:
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sondage.py
+        env:
+          WEBHOOK: ${{ secrets.WEBHOOK }}
